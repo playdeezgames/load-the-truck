@@ -40,8 +40,9 @@ draws, and `memory.exports.qa_last_box()` sets up a truck one box from full with
 ## Release and safety rules (from the vault's `Home.md`)
 
 - Never `git push` or ship unless the user says so ("push" means `git push`; "ship" means itch.io).
-- GitHub Pages is the default (no opt-out on record): no GitHub repo yet. Creating it, making it public and
-  enabling Pages are the user's call. `tools/pages.sh` builds `docs/` for Pages (`main` `/docs`).
+- GitHub Pages: the repo is public (https://github.com/playdeezgames/load-the-truck) and Pages serves `main`
+  `/docs` at https://playdeezgames.github.io/load-the-truck/ (since December 8, 2026). To update it, run
+  `tools/pages.sh`, commit `docs/`, and push only when the user says push.
 - itch.io: no page and no release booked. `tools/ship.sh` (TARGET `thegrumpygamedev/load-the-truck:html`)
   and the `shippit.sh` wrapper push only with `--push`, only on the user's "ship", after `ship_today` in
   Coxswain. Release-standard files (`ITCH_DESCRIPTION.md`, cover, screenshots, devlog) are not made yet.
