@@ -377,8 +377,8 @@ draw_hud :: proc() {
 		fill_band(52, 96)
 		text(W / 2, 74, "LOAD THE TRUCK", HILITE, 2, true)
 		text(W / 2, 92, "Put every box in the truck. Fill it. Close the doors.", TEXT, 1, true)
-		text(W / 2, 106, "Arrows or WASD: walk and turn   Q/E: sidestep", DIM, 1, true)
-		text(W / 2, 117, "Space: pick up / put down / close the doors", DIM, 1, true)
+		text(W / 2, 106, "W/S or Up/Down: walk   Q/E or Left/Right: turn", DIM, 1, true)
+		text(W / 2, 117, "A/D: sidestep   Space: pick up / put down / close the doors", DIM, 1, true)
 		text(W / 2, 136, "Press Space to start", HILITE, 1, true)
 		return
 	case .Play, .Closing:
