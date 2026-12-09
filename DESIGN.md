@@ -10,6 +10,8 @@
 - "when the truck is full, you have to close the truck doors."
 - Controls (December 8, 2026): "q and e to be the "turning" controls and a and d to be the "strafing"
   controls." W/S (or Up/Down) walk, Q/E (or Left/Right) turn, A/D sidestep.
+- Roku remote (December 9, 2026): "the left and right should turn, and the rewind and fast forward buttons do
+  the strafing." The Roku port is in `/home/yermom/git/roku-of-splorr/apps/load-the-truck`.
 
 ## First playable (December 8, 2026; provisional choices, confirm with the user)
 
