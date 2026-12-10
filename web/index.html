@@ -29,10 +29,17 @@
   let zoom = 1;
   const css = (rgb) => "#" + (rgb >>> 0).toString(16).padStart(6, "0");
 
+  // ?remote: a TV app with only a remote (the Fire TV wrapper), so the hints name the remote's buttons.
+  const REMOTE = new URLSearchParams(location.search).has("remote");
+  // The zoom counts device pixels, so high-density screens (a TV's web view is 960x540 at 2x) get a
+  // larger whole-number scale. Room is left for the footer only while it shows.
   const fit = () => {
-    zoom = Math.max(1, Math.floor(Math.min(innerWidth / W, (innerHeight - 56) / H))); // room for the footer
+    const dpr = window.devicePixelRatio || 1;
+    const foot = document.querySelector("footer");
+    const room = foot && foot.offsetHeight ? foot.offsetHeight + 16 : 0;
+    zoom = Math.max(1, Math.floor(Math.min(innerWidth * dpr / W, (innerHeight - room) * dpr / H)));
     cv.width = W * zoom; cv.height = H * zoom;
-    cv.style.width = W * zoom + "px"; cv.style.height = H * zoom + "px";
+    cv.style.width = W * zoom / dpr + "px"; cv.style.height = H * zoom / dpr + "px";
     ctx.setTransform(zoom, 0, 0, zoom, 0, 0);
     ctx.imageSmoothingEnabled = false;
   };
@@ -219,6 +226,7 @@
       poly,
       line,
       play_sound: (id) => playSound(id),
+      remote_mode: () => REMOTE,
       draw_text: (x, y, ptr, len, rgb, scale, centered) => {
         drawBitmapText(x, y, memory.loadString(ptr, len), rgb, scale, centered);
       },

@@ -11,3 +11,7 @@ tools/test.sh
 tools/build.sh
 python3 -m http.server -d build/web 8063
 ```
+
+On Amazon Fire TV it runs in the WebView wrapper in `../firetv-of-splorr` (`apps/load-the-truck`), which
+loads `docs/index.html?remote`: the hints then name the remote's buttons, and the wasm export `back()` takes
+the remote's Back key (to the title, or false on the title so the app exits).

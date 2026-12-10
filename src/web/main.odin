@@ -18,6 +18,8 @@ foreign canvas {
 	play_sound :: proc(sound: i32) ---
 	// Bitmap text (m5x7). y is the baseline; x is the centre when centered.
 	draw_text :: proc(x, y: f32, text: string, rgb: u32, scale: i32, centered: bool) ---
+	// True when the page runs on a TV with only a remote (the Fire TV app loads index.html?remote).
+	remote_mode :: proc() -> b32 ---
 }
 
 W :: 320
@@ -56,9 +58,11 @@ state: game.Game
 cam: Cam
 focal: f32
 pitch_cos, pitch_sin: f32
+remote: bool // TV remote only: the hints name its buttons
 
 main :: proc() {
 	ctx = context
+	remote = bool(remote_mode())
 	state = game.new_game()
 	focal = (W / 2) / math.tan(f32(FOV_DEG) * math.PI / 360)
 	pitch_cos, pitch_sin = math.cos(f32(PITCH_DEG) * math.PI / 180), math.sin(f32(PITCH_DEG) * math.PI / 180)
@@ -69,6 +73,16 @@ press :: proc "c" (cmd: i32) {
 	context = ctx
 	if cmd < 0 || cmd > i32(max(game.Command)) {return}
 	game.press(&state, game.Command(cmd))
+}
+
+// Back on a TV remote (the Fire TV wrapper calls it): from a truck or the results card, back to the
+// title, returning true; on the title it returns false and the host app exits.
+@(export)
+back :: proc "c" () -> b32 {
+	context = ctx
+	if state.phase == .Title {return false}
+	state = game.new_game()
+	return true
 }
 
 // QA: advance the game by secs in 60 Hz frames and draw, for a browser that is not running frames.
@@ -377,9 +391,16 @@ draw_hud :: proc() {
 		fill_band(52, 96)
 		text(W / 2, 74, "LOAD THE TRUCK", HILITE, 2, true)
 		text(W / 2, 92, "Put every box in the truck. Fill it. Close the doors.", TEXT, 1, true)
-		text(W / 2, 106, "W/S or Up/Down: walk   Q/E or Left/Right: turn", DIM, 1, true)
-		text(W / 2, 117, "A/D: sidestep   Space: pick up / put down / close the doors", DIM, 1, true)
-		text(W / 2, 136, "Press Space to start", HILITE, 1, true)
+		if remote {
+			text(W / 2, 105, "Up/Down: walk   Left/Right: turn", DIM, 1, true)
+			text(W / 2, 115, "Rewind/Fast-forward: sidestep   Back: quit", DIM, 1, true)
+			text(W / 2, 125, "Select: pick up / put down / close the doors", DIM, 1, true)
+			text(W / 2, 141, "Press Select to start", HILITE, 1, true)
+		} else {
+			text(W / 2, 106, "W/S or Up/Down: walk   Q/E or Left/Right: turn", DIM, 1, true)
+			text(W / 2, 117, "A/D: sidestep   Space: pick up / put down / close the doors", DIM, 1, true)
+			text(W / 2, 136, "Press Space to start", HILITE, 1, true)
+		}
 		return
 	case .Play, .Closing:
 		text(4, 10, fmt.bprintf(buf[:], "TRUCK %d/%d", game.truck_boxes(g), game.TRUCK_CAPACITY))
@@ -393,7 +414,7 @@ draw_hud :: proc() {
 		text(W / 2, 82, "TRUCK LOADED", HILITE, 2, true)
 		text(W / 2, 100, fmt.bprintf(buf[:], "Time %s   Boxes moved %d   Steps %d", clock(tbuf[:], g.time), g.moves, g.steps), TEXT, 1, true)
 		text(W / 2, 112, fmt.bprintf(buf[:], "Trucks loaded: %d", g.trucks), DIM, 1, true)
-		text(W / 2, 130, "Press Space for the next truck", HILITE, 1, true)
+		text(W / 2, 130, "Press Select for the next truck" if remote else "Press Space for the next truck", HILITE, 1, true)
 	}
 }
 
