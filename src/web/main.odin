@@ -277,12 +277,17 @@ draw_door :: proc(left: bool, t0, t1: f32) {
 
 doors_swinging :: proc() -> bool {return state.phase == .Closing || state.phase == .Done}
 
-draw_cell :: proc(x, z: int) {
+// dock_pass: draw only the dock wall (the north side of the first warehouse row, including the strip
+// above the truck's opening); otherwise everything else. draw_scene gives the dock wall and the open
+// doors their own pass, so that no wall seam is drawn over a door.
+draw_cell :: proc(x, z: int, dock_pass: bool) {
 	g := &state
 	k := game.kind(x, z)
 	h: f32 = TRUCK_H if k == .Truck else WALL_H
 	rgb: u32 = TRUCK_LINE if k == .Truck else WALL_LINE
 	for d in game.Dir {
+		dock := k == .Floor && d == .North && z == game.TRUCK_Z1
+		if dock != dock_pass {continue}
 		nk := game.kind(x + game.DIR_DX[d], z + game.DIR_DZ[d])
 		if nk == .Void {
 			draw_wall(x, z, d, 0, h, rgb)
@@ -290,23 +295,11 @@ draw_cell :: proc(x, z: int) {
 			draw_wall(x, z, d, TRUCK_H, WALL_H, WALL_LINE) // above the truck's rear opening
 		}
 	}
+	if dock_pass {return}
 	if k == .Truck {
 		fx, fz := f32(x), f32(z)
 		roof := [4]V3{{fx, TRUCK_H, fz}, {fx + 1, TRUCK_H, fz}, {fx + 1, TRUCK_H, fz + 1}, {fx, TRUCK_H, fz + 1}}
 		draw_world_poly(roof[:], 1, TRUCK_LINE)
-	}
-	// Open doors lie flat against the dock wall; each half is drawn with the cell it covers.
-	if !doors_swinging() && z == game.TRUCK_Z1 {
-		switch x {
-		case game.TRUCK_X0 - 1:
-			draw_door(true, 0, 0.5)
-		case game.TRUCK_X0 - 2:
-			draw_door(true, 0.5, 1)
-		case game.TRUCK_X1:
-			draw_door(false, 0, 0.5)
-		case game.TRUCK_X1 + 1:
-			draw_door(false, 0.5, 1)
-		}
 	}
 	fx, fz := game.faced(g)
 	is_faced := g.phase == .Play && fx == x && fz == z && !(k == .Truck && game.truck_full(g))
@@ -346,7 +339,32 @@ draw_scene :: proc() {
 		}
 		cells[j + 1] = c
 	}
-	for c in cells[:count] {draw_cell(c.x, c.z)}
+	// Open doors lie flat against the dock wall, which spans several cells, so cell order alone would
+	// let a nearer cell's wall seam cross a door (the user saw it on Roku and Fire TV, December 2026).
+	// From the warehouse side: the truck, then the dock wall, then the doors, then the warehouse. From
+	// inside the truck the doors are behind the dock wall, so they go first and the wall goes with
+	// its cells. (The same order as the Roku port.)
+	open_doors := !doors_swinging()
+	if cam.pos.z >= f32(game.TRUCK_Z1) {
+		for c in cells[:count] {if c.z < game.TRUCK_Z1 {draw_cell(c.x, c.z, false)}}
+		for x in 0 ..< game.GRID_W {
+			if game.kind(x, game.TRUCK_Z1) == .Floor {draw_cell(x, game.TRUCK_Z1, true)}
+		}
+		if open_doors {
+			draw_door(true, 0, 1)
+			draw_door(false, 0, 1)
+		}
+		for c in cells[:count] {if c.z >= game.TRUCK_Z1 {draw_cell(c.x, c.z, false)}}
+	} else {
+		if open_doors {
+			draw_door(true, 0, 1)
+			draw_door(false, 0, 1)
+		}
+		for c in cells[:count] {
+			draw_cell(c.x, c.z, true)
+			draw_cell(c.x, c.z, false)
+		}
+	}
 	if doors_swinging() {
 		draw_door(true, 0, 1)
 		draw_door(false, 0, 1)
