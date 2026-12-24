@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-**Load the Truck** (working name) is a browser game: a first-person wireframe 3D warehouse, facing only the
+**Load the Truck** (the final title, the user, December 24, 2026) is a browser game: a first-person wireframe 3D warehouse, facing only the
 four cardinal directions, where the player carries a pile of uniform boxes into a truck until it is full and
 then closes the doors. Odin compiled to `js_wasm32`. Started December 8, 2026. `DESIGN.md` separates the
 user's decisions from provisional choices; record any new rule there with the date.
@@ -47,5 +47,5 @@ draws, and `memory.exports.qa_last_box()` sets up a truck one box from full with
   `tools/pages.sh`, commit `docs/`, and push only when the user says push.
 - itch.io: no page yet; first release booked for January 1, 2027 (Coxswain 74). `tools/ship.sh` (TARGET `thegrumpygamedev/load-the-truck:html`)
   and the `shippit.sh` wrapper push only with `--push`, only on the user's "ship", after `ship_today` in
-  Coxswain. `ITCH_DESCRIPTION.md`, `assets/cover.png` and `devlog/20270101/` are drafts until the user
-  approves them (each file says so at the top).
+  Coxswain. `ITCH_DESCRIPTION.md`, `assets/cover.png` and `devlog/20270101/` were
+  approved by the user December 24, 2026.

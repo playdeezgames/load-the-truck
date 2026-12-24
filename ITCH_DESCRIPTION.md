@@ -1,4 +1,5 @@
-<!-- DRAFT, waiting for the user's approval. "Load the Truck" is a working name (ask). Everything from here
+<!-- Page copy, cover and the title "Load the Truck" approved by the user December 24, 2026
+     ("Approve, keep title"). Everything from here
      to the settings section is the page copy. -->
 
 There is a warehouse. There is a pile of boxes. There is an empty truck.

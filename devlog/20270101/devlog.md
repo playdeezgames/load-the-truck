@@ -1,5 +1,5 @@
-<!-- DRAFT for January 1, 2027, waiting for the user's approval; posting it needs the user's yes on the day
-     as well. Post type: Major update or launch. Picture: assets/screenshots/04-truck.png. -->
+<!-- For January 1, 2027. Approved by the user December 24, 2026 ("Approve, keep title"); posting it still
+     needs the user's yes on the day. Post type: Major update or launch. Picture: assets/screenshots/04-truck.png. -->
 
 # Load the Truck: there are boxes, there is a truck
 

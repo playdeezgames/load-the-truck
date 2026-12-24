@@ -15,7 +15,7 @@
 
 ## First playable (December 8, 2026; provisional choices, confirm with the user)
 
-- "Load the Truck" is a working name.
+- "Load the Truck" was a working name; the user made it the title on December 24, 2026 ("keep title").
 - Grid movement, one cell per press, snap turns (no smooth turning).
 - A box fills one cell; stacks go two high, in the warehouse and in the truck. The truck is 3 wide, 4 deep,
   2 high: 24 boxes. The pile is 12 stacks of 2 (exactly 24), the same every truck.
