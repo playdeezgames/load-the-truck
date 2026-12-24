@@ -10,6 +10,7 @@ the author's direction. Font m5x7 by Daniel Linssen (CC0).
 tools/test.sh
 tools/build.sh
 python3 -m http.server -d build/web 8063
+tools/make_shots.sh    # screenshots and cover from the real build
 ```
 
 On Amazon Fire TV it runs in the WebView wrapper in `../firetv-of-splorr` (`apps/load-the-truck`), which

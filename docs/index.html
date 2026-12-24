@@ -16,10 +16,24 @@
 <canvas id="screen"></canvas>
 <footer>
   Load the Truck, a SPLORR!! game by TheGrumpyGameDev. Font m5x7 by Daniel Linssen (CC0).
-  Made in Odin by an AI agent (Claude Code) at the author's direction.<br>
-  <a href="https://thegrumpygamedev.itch.io/">itch.io</a> · <a href="https://playdeezgames.github.io/oeuvre-of-splorr/">more games</a>
+  Made in Odin by an AI agent (Claude Code) at the author's direction.<span class="ll-only" hidden> Feedback by LootLocker.</span><br>
+  <span class="ll-only" hidden><a href="#" id="feedback-link">Send feedback</a> · </span><a href="https://thegrumpygamedev.itch.io/">itch.io</a> · <a href="https://playdeezgames.github.io/oeuvre-of-splorr/">more games</a>
 </footer>
-<script type="text/javascript" src="odin.js"></script>
+<script src="odin.js?v=2d28ddb430"></script>
+<script src="lootlocker.js?v=2d28ddb430"></script>
+<script>
+  // Feedback (the shared SPLORR!! LootLocker form, splorr/Tech/LootLocker.md in the vault). The link stays
+  // hidden while LL_KEY is empty: no LootLocker game yet (creating one is the author's call).
+  const LL_DOMAIN = "";
+  const LL_KEY = "";
+  const feedback = LL_KEY ? LootLocker({
+    domain: LL_DOMAIN, key: LL_KEY, version: "1.0.0", idKey: "load-the-truck:ll-player",
+  }).feedbackDialog({ game: "Load the Truck" }) : null;
+  if (feedback) {
+    document.querySelectorAll(".ll-only").forEach((el) => { el.hidden = false; });
+    document.getElementById("feedback-link").addEventListener("click", (e) => { e.preventDefault(); feedback.open(); });
+  }
+</script>
 <script>
   // Logical size matches W / H in src/web/main.odin. The backing store is drawn at the zoom, so lines are
   // smooth while the bitmap text stays crisp at a whole-number scale.
@@ -49,7 +63,7 @@
   // Bitmap font: m5x7, ASCII 32..126 in a 16x6 grid of 8x9 cells, 7 rows above the baseline.
   const FONT_W = 8, FONT_H = 9, FONT_BASE = 7;
   const font = new Image();
-  font.src = "font.png";
+  font.src = "font.png?v=2d28ddb430";
   const fontAdvance = [];
   const fontTinted = new Map();
   font.onload = () => {
@@ -181,7 +195,7 @@
   };
   const send = (cmd) => { if (ex().press) ex().press(cmd); };
   addEventListener("keydown", (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || (feedback && feedback.isOpen)) return;
     const cmd = KEYS[e.code];
     if (cmd === undefined) return;
     e.preventDefault();
@@ -220,7 +234,7 @@
   };
   requestAnimationFrame(pollPad);
 
-  odin.runWasm("game.wasm", null, {
+  odin.runWasm("game.wasm?v=2d28ddb430", null, {
     canvas: {
       clear_screen: (rgb) => { ctx.fillStyle = css(rgb); ctx.fillRect(0, 0, W, H); },
       poly,

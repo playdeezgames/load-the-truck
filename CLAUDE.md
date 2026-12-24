@@ -17,8 +17,10 @@ user's decisions from provisional choices; record any new rule there with the da
 - `src/web/main.odin` (`#+build js`): the 3D wireframe renderer (camera, near-plane clipping, back-face
   culling, painter's order by cell) and input routing; imports `ltt:game` through `-collection:ltt=.`.
 - `web/index.html`: the canvas shim (`poly`, `line`, m5x7 bitmap text, Web Audio sounds in `SOUNDS`, ordered
-  like `game.Sound`), key, pointer and gamepad input mapped to `game.Command`, footer back links. No
-  LootLocker feedback link yet.
+  like `game.Sound`), key, pointer and gamepad input mapped to `game.Command`, footer back links, and a
+  "Send feedback" link that stays hidden while `LL_KEY` is empty (no LootLocker game yet; the user's call).
+- `web/lootlocker.js`: the shared kit, copied unchanged from the vault (`Tech/lootlocker/`).
+- `tools/make_shots.sh`: screenshots and cover from the real build, played by `tools/shot.html`.
 
 ## Build and run
 
@@ -43,6 +45,7 @@ draws, and `memory.exports.qa_last_box()` sets up a truck one box from full with
 - GitHub Pages: the repo is public (https://github.com/playdeezgames/load-the-truck) and Pages serves `main`
   `/docs` at https://playdeezgames.github.io/load-the-truck/ (since December 8, 2026). To update it, run
   `tools/pages.sh`, commit `docs/`, and push only when the user says push.
-- itch.io: no page and no release booked. `tools/ship.sh` (TARGET `thegrumpygamedev/load-the-truck:html`)
+- itch.io: no page yet; first release booked for January 1, 2027 (Coxswain 74). `tools/ship.sh` (TARGET `thegrumpygamedev/load-the-truck:html`)
   and the `shippit.sh` wrapper push only with `--push`, only on the user's "ship", after `ship_today` in
-  Coxswain. Release-standard files (`ITCH_DESCRIPTION.md`, cover, screenshots, devlog) are not made yet.
+  Coxswain. `ITCH_DESCRIPTION.md`, `assets/cover.png` and `devlog/20270101/` are drafts until the user
+  approves them (each file says so at the top).

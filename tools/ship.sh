@@ -2,7 +2,7 @@
 # Prepares the itch.io html build: tests, a size-optimised web build, a zip. Pushes ONLY with --push.
 # Never commits, never deletes anything but its own zip. Usage: tools/ship.sh [--push]
 # Page: https://thegrumpygamedev.itch.io/load-the-truck
-# No itch page yet and no release booked; GitHub Pages comes first. One ship a day, through Coxswain.
+# First release booked for January 1, 2027 (Coxswain 74). One ship a day, through Coxswain.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 TARGET="thegrumpygamedev/load-the-truck:html"

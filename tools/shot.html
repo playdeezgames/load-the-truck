@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- Screenshot harness (not shipped): plays the real build with real key presses to a named moment, for
+     headless Chrome's --screenshot. tools/make_shots.sh serves it beside the build as
+     shot.html?scene=<name>. The game's own frames are switched off and its clock is stepped by
+     qa_advance, so every run draws the same picture. -->
+<html><head><style>html,body{margin:0;background:#050a07;overflow:hidden}iframe{display:block;width:100vw;height:100vh;border:0}</style></head>
+<body><script>
+const scene = new URLSearchParams(location.search).get("scene");
+const SECONDS_PER_KEY = 0.3;
+const DX = [0, 1, 0, -1], DZ = [-1, 0, 1, 0]; // north, east, south, west, as in game/game.odin
+const inside = (x, z) => x >= 0 && x < 9 && z < 13 && (z >= 4 || (z >= 0 && x >= 3 && x < 6));
+// Compiling the wasm in the background lets headless Chrome's virtual clock run out first.
+const COMPILE_NOW = "WebAssembly.instantiate = async (bytes, imports) => { const module = new WebAssembly.Module(bytes); " +
+  "return { module, instance: new WebAssembly.Instance(module, imports) }; }; WebAssembly.instantiateStreaming = " +
+  "async (response, imports) => WebAssembly.instantiate(await (await response).arrayBuffer(), imports);";
+const f = document.createElement("iframe");
+const play = () => {
+  const win = f.contentWindow;
+  const game = win.eval("ex()");
+  if (!game.qa_advance || !win.eval("fontAdvance.length")) return setTimeout(play, 20);
+  win.eval("cv.width = 1"); // nothing to draw until the moment is reached
+  const stacks = Array.from({ length: 13 }, (_, z) => Array.from({ length: 9 }, (_, x) => (z === 9 || z === 10) && x >= 1 && x <= 6 ? 2 : 0));
+  let px = 4, pz = 7, facing = 0;
+  const key = (code) => {
+    win.dispatchEvent(new win.KeyboardEvent("keydown", { code }));
+    game.qa_advance(SECONDS_PER_KEY);
+  };
+  const face = (d) => {
+    while (facing !== d) {
+      const left = (d - facing + 4) % 4 === 3;
+      key(left ? "KeyQ" : "KeyE");
+      facing = (facing + (left ? 3 : 1)) % 4;
+    }
+  };
+  // Walks the shortest way to the first cell that `wanted` accepts.
+  const walk = (wanted) => {
+    const seen = new Map([[px + "," + pz, []]]), queue = [[px, pz]];
+    for (const [x, z] of queue) {
+      const way = seen.get(x + "," + z);
+      if (wanted(x, z)) {
+        for (const d of way) { face(d); key("KeyW"); px += DX[d]; pz += DZ[d]; }
+        return;
+      }
+      for (let d = 0; d < 4; d++) {
+        const nx = x + DX[d], nz = z + DZ[d], k = nx + "," + nz;
+        if (inside(nx, nz) && !stacks[nz][nx] && !seen.has(k)) { seen.set(k, [...way, d]); queue.push([nx, nz]); }
+      }
+    }
+    throw new Error("no way there");
+  };
+  const pile = (x, z) => [0, 1, 2, 3].find((d) => z + DZ[d] >= 9 && z + DZ[d] <= 10 && stacks[z + DZ[d]][x + DX[d]] > 0);
+  const toPile = () => { walk((x, z) => z >= 4 && pile(x, z) !== undefined); face(pile(px, pz)); };
+  const pick = () => { toPile(); key("Space"); stacks[pz + DZ[facing]][px + DX[facing]]--; };
+  const slots = [];
+  for (let z = 0; z < 4; z++) for (const x of [3, 5, 4]) slots.push([x, z], [x, z]);
+  const toSlot = (n) => { const [sx, sz] = slots[n]; walk((x, z) => x === sx && z === sz + 1); face(0); };
+  const load = (from, to) => {
+    for (let n = from; n < to; n++) { pick(); toSlot(n); key("Space"); stacks[slots[n][1]][slots[n][0]]++; }
+  };
+  if (scene !== "title") key("Space");
+  const stand = (sx, sz, d) => { walk((x, z) => x === sx && z === sz); face(d); };
+  ({
+    title: () => {},
+    pile: () => { load(0, 3); stand(4, 6, 2); },
+    pick: () => { load(0, 5); toPile(); },
+    truck: () => { load(0, 14); pick(); stand(4, 7, 0); },
+    carry: () => { load(0, 15); pick(); toSlot(15); },
+    cover: () => { load(0, 14); pick(); stand(4, 7, 0); },
+    full: () => { load(0, 24); stand(4, 6, 0); game.qa_advance(3); },
+    loaded: () => { load(0, 24); key("Space"); game.qa_advance(3); },
+  })[scene]();
+  if (scene === "title") game.qa_advance(0.1);
+  const draw = () => { win.eval("fit()"); game.qa_advance(0); };
+  // Chrome resizes the window for the picture, which clears the canvas: draw again.
+  win.addEventListener("resize", draw);
+  draw();
+};
+fetch("index.html").then((r) => r.text()).then((page) => {
+  // No frames of its own, and no footer in the picture.
+  f.srcdoc = page.replace("<head>", "<head><script>requestAnimationFrame = () => 0; " + COMPILE_NOW + "<\/script><style>footer{display:none}</style>");
+  f.onload = play;
+  document.body.append(f);
+});
+</script></body></html>
