@@ -19,8 +19,8 @@
   Made in Odin by an AI agent (Claude Code) at the author's direction.<span class="ll-only" hidden> Feedback by LootLocker.</span><br>
   <span class="ll-only" hidden><a href="#" id="feedback-link">Send feedback</a> · </span><a href="https://thegrumpygamedev.itch.io/">itch.io</a> · <a href="https://playdeezgames.github.io/oeuvre-of-splorr/">more games</a>
 </footer>
-<script src="odin.js?v=2d28ddb430"></script>
-<script src="lootlocker.js?v=2d28ddb430"></script>
+<script src="odin.js?v=071213f649"></script>
+<script src="lootlocker.js?v=071213f649"></script>
 <script>
   // Feedback (the shared SPLORR!! LootLocker form, splorr/Tech/LootLocker.md in the vault). The link stays
   // hidden while LL_KEY is empty: no LootLocker game yet (creating one is the author's call).
@@ -51,7 +51,7 @@
     const dpr = window.devicePixelRatio || 1;
     const foot = document.querySelector("footer");
     const room = foot && foot.offsetHeight ? foot.offsetHeight + 16 : 0;
-    zoom = Math.max(1, Math.floor(Math.min(innerWidth * dpr / W, (innerHeight - room) * dpr / H)));
+    zoom = Math.max(1, Math.floor(Math.min(document.documentElement.clientWidth * dpr / W, (innerHeight - room) * dpr / H)));
     cv.width = W * zoom; cv.height = H * zoom;
     cv.style.width = W * zoom / dpr + "px"; cv.style.height = H * zoom / dpr + "px";
     ctx.setTransform(zoom, 0, 0, zoom, 0, 0);
@@ -63,7 +63,7 @@
   // Bitmap font: m5x7, ASCII 32..126 in a 16x6 grid of 8x9 cells, 7 rows above the baseline.
   const FONT_W = 8, FONT_H = 9, FONT_BASE = 7;
   const font = new Image();
-  font.src = "font.png?v=2d28ddb430";
+  font.src = "font.png?v=071213f649";
   const fontAdvance = [];
   const fontTinted = new Map();
   font.onload = () => {
@@ -234,7 +234,7 @@
   };
   requestAnimationFrame(pollPad);
 
-  odin.runWasm("game.wasm?v=2d28ddb430", null, {
+  odin.runWasm("game.wasm?v=071213f649", null, {
     canvas: {
       clear_screen: (rgb) => { ctx.fillStyle = css(rgb); ctx.fillRect(0, 0, W, H); },
       poly,
