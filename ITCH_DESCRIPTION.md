@@ -1,5 +1,5 @@
 <!-- Page copy, cover and the title "Load the Truck" approved by the user December 24, 2026
-     ("Approve, keep title"). Everything from here
+     ("Approve, keep title"); the Downloads section approved December 31, 2026. Everything from here
      to the settings section is the page copy. -->
 
 There is a warehouse. There is a pile of boxes. There is an empty truck.
@@ -21,6 +21,12 @@ This Metaphor is about putting boxes into a truck.
 - **Gamepad**: d-pad or left stick, shoulder buttons to sidestep, A to pick up and put down
 - **Touch**: the left and right edges turn, the top middle walks, the bottom middle picks up and puts down
 
+## Downloads
+
+Windows, Linux and Mac (Apple silicon) versions are on this page too. They are the same Metaphor in a much bigger box. F11 is fullscreen.
+
+They are not signed, so Windows or macOS may warn ye before the first run.
+
 ## Credits
 
 - Design: TheGrumpyGameDev.
@@ -39,6 +45,7 @@ The code, the sounds and the text were made by Claude Code, an AI agent, at the 
 
 - New page, slug `load-the-truck`. Title: Load the Truck. Short description: "There is a pile of boxes. There is an empty truck."
 - Kind of project: HTML; the `html` channel, "This file will be played in the browser".
+- Downloads: the `linux`, `windows` and `mac` channels, pushed after `html` from `electron-of-splorr` (`tools/ship.sh load-the-truck --push`).
 - Embed: "Click to launch in fullscreen" (the user's rule). Mobile friendly: yes, landscape.
 - Pricing: no payments.
 - Classification: Games. Release status: Released. Genre: Simulation. Custom noun: Metaphor.
@@ -46,4 +53,5 @@ The code, the sounds and the text were made by Claude Code, an AI agent, at the 
 - AI disclosure: Yes (Code, Sounds, Text).
 - External link: "Latest version (GitHub Pages)", https://playdeezgames.github.io/load-the-truck/
 - Cover: `assets/cover.png`. Screenshots: all of `assets/screenshots/`, in order.
-- Making the page public needs the user's yes.
+- Gameplay video or trailer: https://www.youtube.com/watch?v=D58Wc1h_TmU
+- Public since January 1, 2027.
