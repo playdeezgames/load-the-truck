@@ -2,6 +2,8 @@
      ("Approve, keep title"); the Downloads section approved December 31, 2026. Everything from here
      to the settings section is the page copy. -->
 
+**Latest version:** https://playdeezgames.github.io/load-the-truck/
+
 There is a warehouse. There is a pile of boxes. There is an empty truck.
 
 Put every box in the truck. Fill it. Close the doors.
